@@ -3,7 +3,8 @@ import {
     Rect,        // Class for drawing rectangles
     Picture,     // Class for handling picture objects
     Oval,        // Class for drawing ovals
-    Heart,       // Class for drawing heart shapes
+    Heart,
+    Bear       // Class for drawing heart shapes
     /* TODO: Import the classes for the remaining objects */
 } from "./DrawingObjects.js";
 
@@ -45,7 +46,10 @@ class FotoPrint {
 
         const h = new Heart(175, 30, 60, this.color);
         this.shpinDrawing.insert(h);
-		
+
+        const B = new Bear(250, 200, 80, "red");
+        this.shpinDrawing.insert(B);
+
 		/* TO DO */
 
         // Create a picture (loaded from an image file) and insert it into the drawing pool.

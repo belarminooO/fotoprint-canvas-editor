@@ -135,6 +135,40 @@ class Rect extends DrawingObjects {
     }
 }
 
+
+
+
+
+
+
+
+// class Example extends DrawingObjects{
+//     constructor(px,py,size, color){
+//         super(px,py,color,"E");
+//         this.size=size;
+//     }
+// draw (cnv){
+//     const ctx =  cnv.getContext("2d");
+
+//     this.face = new Oval(this.posx, this.posy, this.size, 1,1,this.color);
+//     this.face.draw(cnv);
+
+//     this.rightEar = new Oval(this.posx+this.size, this.posy-this.size, this.size/2, 1,1, this.color);
+//     this.rightEar.draw(cnv);
+
+
+    
+//     this.leftEar = new Oval(this.posx-this.size, this.posy-this.size, this.size/2, 1, this.color);
+//     this.rightEar.draw(cnv);
+
+
+//     ctx.beginPath();
+//     ctx.arc(this.posx, this.posy, this.size/2,0,Math.PI);
+//     ctx.stroke();
+//     ctx.closePath();
+// }
+// }
+
 /**
  * Represents a picture object that can be drawn on a canvas.
  * @extends DrawingObjects
@@ -387,21 +421,82 @@ class Heart extends DrawingObjects {
 }
 
 //TO DO: You may need to add more classes other than the following two (e.g., a third new object type and a text object).
-/*class Bear extends DrawingObjects
+class Bear extends DrawingObjects
 {
-    constructor () {
-        super(px, py, 'B');
+    constructor (px, py, size, color) {
+        super(px, py, color, 'B');
+        this.size = size
 
     }
 
     mouseOver (mx, my) {
-
+        return this.face.mouseOver(mx,my)|| this.leftEar.mouseOver(mx,my)||this.rightEar.mouseOver(mx,my);
     }
-
-    draw (cnv) {
+    draw(cnv) {
         const ctx = cnv.getContext('2d');
+    
+        // Draw face
+        this.face = new Oval(this.posx, this.posy, this.size, 1, 1, this.color);
+        this.face.draw(cnv);
+    
+        // Draw right ear
+        this.rightEar = new Oval(this.posx + this.size / 1.5, this.posy - this.size / 1.5, this.size / 2, 1, 1, this.color);
+        this.rightEar.draw(cnv);
+    
+        // Draw left ear
+        this.leftEar = new Oval(this.posx - this.size / 1.5, this.posy - this.size / 1.5, this.size / 2, 1, 1, this.color);
+        this.leftEar.draw(cnv);
+    
+        // Draw inner ears
+        ctx.fillStyle = "#fbe4d3"; // Light pink for inner ears
+        ctx.beginPath();
+        ctx.arc(this.posx - this.size / 1.5, this.posy - this.size / 1.5, this.size / 4, 0, 2 * Math.PI); // Left inner ear
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(this.posx + this.size / 1.5, this.posy - this.size / 1.5, this.size / 4, 0, 2 * Math.PI); // Right inner ear
+        ctx.fill();
+    
+        // Draw eyes
+        ctx.fillStyle = "black";
+        ctx.beginPath();
+        ctx.arc(this.posx - this.size / 4, this.posy - this.size / 8, this.size / 10, 0, 2 * Math.PI); // Left eye
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(this.posx + this.size / 4, this.posy - this.size / 8, this.size / 10, 0, 2 * Math.PI); // Right eye
+        ctx.fill();
+    
+        // Add white highlight on eyes
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        ctx.arc(this.posx - this.size / 4 + this.size / 20, this.posy - this.size / 8 - this.size / 20, this.size / 20, 0, 2 * Math.PI); // Left highlight
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(this.posx + this.size / 4 + this.size / 20, this.posy - this.size / 8 - this.size / 20, this.size / 20, 0, 2 * Math.PI); // Right highlight
+        ctx.fill();
+    
+        // Draw nose
+        ctx.fillStyle = "black";
+        ctx.beginPath();
+        ctx.arc(this.posx, this.posy + this.size / 8, this.size / 10, 0, 2 * Math.PI); // Nose
+        ctx.fill();
+    
+        // Draw mouth
+        ctx.strokeStyle = "black";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(this.posx - this.size / 10, this.posy + this.size / 4); // Start point of left curve
+        ctx.quadraticCurveTo(this.posx, this.posy + this.size / 3, this.posx + this.size / 10, this.posy + this.size / 4); // Smile
+        ctx.stroke();
+    }
+    
+    
 
 
+    setPos(px,py){
+        super.setPos(px, py);
+        this.face.setPos(px,py);
+        this.rightEar.setPos(this.posx-this.size, this.posy-this.size);
+        this.rightEar.setPos(this.posx-this.size, this.posy-this.size);
     }
 }
 
@@ -440,7 +535,7 @@ class TextObject extends DrawingObjects
 
     }
 }
-*/
+
 
 
 /**
@@ -460,5 +555,7 @@ export {
     Picture,
     Oval,
     Heart,
+    Bear
+
     /* TODO: Export the classes for the remaining objects. */
 };
