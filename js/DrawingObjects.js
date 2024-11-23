@@ -463,49 +463,29 @@ class Heart extends DrawingObjects {
 
 
 class Bear extends DrawingObjects {
-    /**
-     * Construtor.
-     * Instancia todos os objetos necessários para o urso.
-     * @param {number} px Posição x
-     * @param {number} py Posição y
-     * @param {number} r Raio (tamanho básico do urso)
-     * @param {number} hs Escopo horizontal
-     * @param {number} vs Escopo vertical
-     * @param {string} c Cor principal do urso
-     */
+
     constructor(px, py, r, hs, vs, c) {
-      super(px, py, "B");
-      this.r = r; // Raio do urso
-      this.hs = hs; // Escopo horizontal
-      this.vs = vs; // Escopo vertical
-      this.color = c; // Cor principal
-  
-    //   // Definição das partes do urso
-    //   this.face = new Oval(px, py, r, hs * 1.05, vs * 0.98, c);
-    //   this.leftEar = new Oval(px - r * 0.8, py - r * 0.8, r * 0.5, hs, vs, c);
-    //   this.rightEar = new Oval(px + r * 0.8, py - r * 0.8, r * 0.5, hs, vs, c);
-  
-    //   this.leftEarInner = new Oval(this.leftEar.posx, this.leftEar.posy, r * 0.2, hs, vs, "pink");
-    //   this.rightEarInner = new Oval(this.rightEar.posx, this.rightEar.posy, r * 0.2, hs, vs, "pink");
-  
-    //   this.leftEye = new Oval(px - r * 0.4, py - r * 0.2, r * 0.1, hs, vs, "black");
-    //   this.rightEye = new Oval(px + r * 0.4, py - r * 0.2, r * 0.1, hs, vs, "black");
-  
-    //   this.leftEyeShine = new Oval(this.leftEye.posx - r * 0.05, this.leftEye.posy - r * 0.05, r * 0.04, hs, vs, "white");
-    //   this.rightEyeShine = new Oval(this.rightEye.posx - r * 0.05, this.rightEye.posy - r * 0.05, r * 0.04, hs, vs, "white");
-  
-    //   this.nose = new Oval(px, py + r * 0.2, r * 0.3, hs * 1.2, vs * 0.8, "black");
-    //   this.noseShine = new Oval(this.nose.posx - r * 0.12, this.nose.posy - r * 0.08, r * 0.06, hs, vs, "white");
+        super(px, py, "B");
+        this.r = r;
+        this.hs = hs;
+        this.vs = vs; 
+        this.color = c; 
     }
 
     mouseOver(mx, my) {
-
-
+        return (
+            this.bearParts.face.mouseOver(mx, my) || 
+            this.bearParts.leftEar.mouseOver(mx, my) || 
+            this.bearParts.rightEar.mouseOver(mx, my)
+        );
     }
   
 
     draw(cnv) {
         const ctx = cnv.getContext("2d");
+
+
+        
 
         const face = new Oval(this.posx, this.posy, this.r, this.hs * 1.05, this.vs * 0.98, this.color);
         face.draw(cnv); 
@@ -533,23 +513,23 @@ class Bear extends DrawingObjects {
         rightEye.draw(cnv);
   
 
-      const leftEyeShine = new Oval(leftEye.posx - this.r * 0.05, leftEye.posy - this.r * 0.05, this.r * 0.04, this.hs, this.vs, "white");
-      leftEyeShine.draw(cnv);
+        const leftEyeShine = new Oval(leftEye.posx - this.r * 0.05, leftEye.posy - this.r * 0.05, this.r * 0.04, this.hs, this.vs, "white");
+        leftEyeShine.draw(cnv);
 
 
 
-      const rightEyeShine = new Oval(rightEye.posx - this.r * 0.05, rightEye.posy - this.r * 0.05, this.r * 0.04, this.hs, this.vs, "white");
-      rightEyeShine.draw(cnv);
+        const rightEyeShine = new Oval(rightEye.posx - this.r * 0.05, rightEye.posy - this.r * 0.05, this.r * 0.04, this.hs, this.vs, "white");
+        rightEyeShine.draw(cnv);
 
 
 
-      const nose = new Oval(this.posx, this.posy + this.r * 0.2, this.r * 0.3, this.hs * 1.2, this.vs * 0.8, "black");
-      nose.draw(cnv);
+        const nose = new Oval(this.posx, this.posy + this.r * 0.2, this.r * 0.3, this.hs * 1.2, this.vs * 0.8, "black");
+        nose.draw(cnv);
 
 
 
-      const noseShine = new Oval(nose.posx - this.r * 0.12, nose.posy - this.r * 0.08, this.r * 0.06, this.hs, this.vs, "white");
-      noseShine.draw(cnv);
+        const noseShine = new Oval(nose.posx - this.r * 0.12, nose.posy - this.r * 0.08, this.r * 0.06, this.hs, this.vs, "white");
+        noseShine.draw(cnv);
 
 
       ctx.beginPath();
@@ -560,32 +540,112 @@ class Bear extends DrawingObjects {
       ctx.arc(this.posx + 19, this.posy + 32, 20, 0.2 * Math.PI, 0.9 * Math.PI);
       ctx.stroke();
       ctx.closePath();
-    
+
+      this.bearParts = {
+        face: face,
+        leftEar: leftEar,
+        rightEar: rightEar,
+    };
     
     }
 
 
-  }
+
+
+    setPos(x, y) {
+        super.setPos(x, y);
+
+        // this.bearParts.face.setPos(x, y);
+        // this.bearParts.leftEar.setPos(x - this.r * 0.8, y - this.r * 0.8);
+        // this.bearParts.rightEar.setPos(x + this.r * 0.8, y - this.r * 0.8);
+
+      }
+}
   
 
-  
-class Ghost extends DrawingObjects
-{
-    constructor () {
-        super(px, py, 'G');
 
+class Ghost extends DrawingObjects {
+
+    constructor(px, py, r, hs, vs, c) {
+        super(px, py, "G");
+        this.r = r; // Raio base para proporções
+        this.hs = hs; // Escala horizontal
+        this.vs = vs; // Escala vertical
+        this.color = c; // Cor do fantasma
     }
 
-    mouseOver (mx, my) {
+    mouseOver(mx, my) {
+        return (
+            mx > this.posx - this.r * 1.5 &&
+            mx < this.posx + this.r * 1.5 &&
+            my > this.posy - this.r &&
+            my < this.posy + this.r * 1.5
+        );
 
+
+        // return (
+        //     this.ghostParts.body.mouseOver(mx, my) || 
+        //     this.ghostParts.leftEye.mouseOver(mx, my) || 
+        //     this.ghostParts.rightEye.mouseOver(mx, my)
+        // );
     }
 
-    draw (cnv) {
-        const ctx = cnv.getContext('2d');
+    draw(cnv) {
+        const ctx = cnv.getContext("2d");
 
+        // Corpo do fantasma
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.moveTo(this.posx - this.r * 1.5, this.posy + this.r); // Base esquerda
 
+        // Cantos superiores arredondados da cabeça
+        ctx.lineTo(this.posx - this.r * 1.5, this.posy);
+        ctx.quadraticCurveTo(
+            this.posx - this.r * 1.5,
+            this.posy - this.r,
+            this.posx - this.r * 0.5,
+            this.posy - this.r
+        );
+        ctx.lineTo(this.posx + this.r * 0.5, this.posy - this.r);
+        ctx.quadraticCurveTo(
+            this.posx + this.r * 1.5,
+            this.posy - this.r,
+            this.posx + this.r * 1.5,
+            this.posy
+        );
+
+        // Base com formato ondulado
+        ctx.lineTo(this.posx + this.r * 1.5, this.posy + this.r);
+        ctx.lineTo(this.posx + this.r, this.posy + this.r * 0.5);
+        ctx.lineTo(this.posx + this.r * 0.5, this.posy + this.r);
+        ctx.lineTo(this.posx, this.posy + this.r * 0.5);
+        ctx.lineTo(this.posx - this.r * 0.5, this.posy + this.r);
+        ctx.lineTo(this.posx - this.r, this.posy + this.r * 0.5);
+        ctx.lineTo(this.posx - this.r * 1.5, this.posy + this.r);
+        ctx.fill();
+        ctx.closePath();
+
+        // Olhos
+        const leftEye = new Oval(this.posx - this.r * 0.9, this.posy - this.r * 0.05, this.r * 0.2, this.hs*1.5, this.vs*1.5, "white");
+        const rightEye = new Oval(this.posx + this.r * 0.9, this.posy - this.r * 0.05, this.r * 0.2, this.hs*1.5, this.vs*1.5, "white");
+        leftEye.draw(cnv);
+        rightEye.draw(cnv);
+
+        // Brilho dos olhos
+        const leftEyeShine = new Oval(leftEye.posx - this.r * 0.1, leftEye.posy + this.r * 0.13, this.r * 0.08, this.hs*1.25, this.vs*1.25, "black");
+        const rightEyeShine = new Oval(rightEye.posx - this.r *  0.1, rightEye.posy + this.r * 0.13, this.r * 0.08, this.hs*1.25, this.vs*1.25, "black");
+        leftEyeShine.draw(cnv);
+        rightEyeShine.draw(cnv);
+
+        // Salvar as partes do fantasma para mouseOver
+        this.ghostParts = {
+            body: { x: this.posx, y: this.posy, r: this.r },
+            leftEye: leftEye,
+            rightEye: rightEye
+        };
     }
 }
+
 
 class TextObject extends DrawingObjects
 {
@@ -624,7 +684,8 @@ export {
     Picture,
     Oval,
     Heart,
-    Bear
+    Bear,
+    Ghost
 
     /* TODO: Export the classes for the remaining objects. */
 };

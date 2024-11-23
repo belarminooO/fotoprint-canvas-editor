@@ -2,7 +2,8 @@
 import { 
     Rect,        // Class for drawing rectangles
     Picture,     // Class for handling picture objects
-    Oval,        // Class for drawing ovals
+    Oval,  
+    Ghost,      // Class for drawing ovals
     Heart,
     Bear       // Class for drawing heart shapes
     /* TODO: Import the classes for the remaining objects */
@@ -46,8 +47,13 @@ class FotoPrint {
 
         const h = new Heart(175, 30, 60, this.color);
         this.shpinDrawing.insert(h);
-        const B = new Bear(200, 200, 100, 1, 1, "brown"); // px, py, raio, hs, vs, cor
+
+        const B = new Bear(680, 200, 100, 1, 1, this.color); // px, py, raio, hs, vs, cor
         this.shpinDrawing.insert(B);
+
+
+        const G = new Ghost(200, 200, 50, 1, 1, this.color); // px, py, raio, hs, vs, cor
+        this.shpinDrawing.insert(G);
 
 		/* TO DO */
 
@@ -147,7 +153,19 @@ class FotoPrint {
             case 'H':
                 item = new Heart(obj.posx + 20, obj.posy + 20, obj.drx * 4, obj.color);
                 break;
-            /* TO DO */
+        case 'B':
+            item = new Bear(
+                obj.posx + 20, // Nova posição x
+                obj.posy + 20, // Nova posição y
+                obj.r,         // Raio do urso
+                obj.hs,        // Escala horizontal
+                obj.vs,        // Escala vertical
+                obj.color      // Cor do urso
+            );
+            break;
+            
+
+ 
             default:
                 throw new TypeError('Cannot clone this type of object');
         }
