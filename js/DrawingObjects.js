@@ -568,6 +568,7 @@ class Bear extends DrawingObjects {
   }
   
 
+  
 class Ghost extends DrawingObjects
 {
     constructor () {
