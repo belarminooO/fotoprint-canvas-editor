@@ -46,8 +46,7 @@ class FotoPrint {
 
         const h = new Heart(175, 30, 60, this.color);
         this.shpinDrawing.insert(h);
-
-        const B = new Bear(250, 200, 80, "red");
+        const B = new Bear(200, 200, 100, 1, 1, "brown"); // px, py, raio, hs, vs, cor
         this.shpinDrawing.insert(B);
 
 		/* TO DO */

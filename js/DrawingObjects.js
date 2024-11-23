@@ -216,7 +216,7 @@ class Picture extends DrawingObjects {
             const self = this;
             this.imgobj.addEventListener('load', function () {
                 // Draw the image on the canvas once it's loaded, using the specified position and dimensions.
-                ctx.drawImage(self.imgobj, self.posx, self.posy, self.w, self.h);
+                ctx.drawImage(self.imgobj, self.posx, self.posy, self.w, this.h);
             }, false);
         }
     }
@@ -421,84 +421,152 @@ class Heart extends DrawingObjects {
 }
 
 //TO DO: You may need to add more classes other than the following two (e.g., a third new object type and a text object).
-class Bear extends DrawingObjects
-{
-    constructor (px, py, size, color) {
-        super(px, py, color, 'B');
-        this.size = size
+// class Bear extends DrawingObjects
+// {
+//     constructor (px, py, size, color) {
+//         super(px, py, color, 'B');
+//         this.size = size
 
+//     }
+
+//     mouseOver (mx, my) {
+//         return this.face.mouseOver(mx,my)|| this.leftEar.mouseOver(mx,my)||this.rightEar.mouseOver(mx,my);
+//     }
+//     draw(cnv) {
+//         const ctx = cnv.getContext('2d');
+    
+//         // Draw face
+//         this.face = new Oval(this.posx, this.posy, this.size, 1, 1, this.color);
+//         this.face.draw(cnv);
+    
+//         // Draw right ear
+//         this.rightEar = new Oval(this.posx , this.posy, this.size / 2, 1, 1, this.color);
+//         this.rightEar.draw(cnv);
+    
+//         // Draw left ear
+//         this.leftEar = new Oval(this.posx, this.posy, this.size / 2, 1, 1, this.color);
+//         this.leftEar.draw(cnv);
+    
+
+//     }
+    
+    
+
+
+//     setPos(px,py){
+//         super.setPos(px, py);
+//         this.face.setPos(px,py);
+//         // this.rightEar.setPos(this.posx-this.size, this.posy-this.size);
+//         // this.rightEar.setPos(this.posx-this.size, this.posy-this.size);
+//     }
+// }
+
+
+class Bear extends DrawingObjects {
+    /**
+     * Construtor.
+     * Instancia todos os objetos necessários para o urso.
+     * @param {number} px Posição x
+     * @param {number} py Posição y
+     * @param {number} r Raio (tamanho básico do urso)
+     * @param {number} hs Escopo horizontal
+     * @param {number} vs Escopo vertical
+     * @param {string} c Cor principal do urso
+     */
+    constructor(px, py, r, hs, vs, c) {
+      super(px, py, "B");
+      this.r = r; // Raio do urso
+      this.hs = hs; // Escopo horizontal
+      this.vs = vs; // Escopo vertical
+      this.color = c; // Cor principal
+  
+    //   // Definição das partes do urso
+    //   this.face = new Oval(px, py, r, hs * 1.05, vs * 0.98, c);
+    //   this.leftEar = new Oval(px - r * 0.8, py - r * 0.8, r * 0.5, hs, vs, c);
+    //   this.rightEar = new Oval(px + r * 0.8, py - r * 0.8, r * 0.5, hs, vs, c);
+  
+    //   this.leftEarInner = new Oval(this.leftEar.posx, this.leftEar.posy, r * 0.2, hs, vs, "pink");
+    //   this.rightEarInner = new Oval(this.rightEar.posx, this.rightEar.posy, r * 0.2, hs, vs, "pink");
+  
+    //   this.leftEye = new Oval(px - r * 0.4, py - r * 0.2, r * 0.1, hs, vs, "black");
+    //   this.rightEye = new Oval(px + r * 0.4, py - r * 0.2, r * 0.1, hs, vs, "black");
+  
+    //   this.leftEyeShine = new Oval(this.leftEye.posx - r * 0.05, this.leftEye.posy - r * 0.05, r * 0.04, hs, vs, "white");
+    //   this.rightEyeShine = new Oval(this.rightEye.posx - r * 0.05, this.rightEye.posy - r * 0.05, r * 0.04, hs, vs, "white");
+  
+    //   this.nose = new Oval(px, py + r * 0.2, r * 0.3, hs * 1.2, vs * 0.8, "black");
+    //   this.noseShine = new Oval(this.nose.posx - r * 0.12, this.nose.posy - r * 0.08, r * 0.06, hs, vs, "white");
     }
 
-    mouseOver (mx, my) {
-        return this.face.mouseOver(mx,my)|| this.leftEar.mouseOver(mx,my)||this.rightEar.mouseOver(mx,my);
+    mouseOver(mx, my) {
+
+
     }
+  
+
     draw(cnv) {
-        const ctx = cnv.getContext('2d');
+        const ctx = cnv.getContext("2d");
+
+        const face = new Oval(this.posx, this.posy, this.r, this.hs * 1.05, this.vs * 0.98, this.color);
+        face.draw(cnv); 
     
-        // Draw face
-        this.face = new Oval(this.posx, this.posy, this.size, 1, 1, this.color);
-        this.face.draw(cnv);
-    
-        // Draw right ear
-        this.rightEar = new Oval(this.posx + this.size / 1.5, this.posy - this.size / 1.5, this.size / 2, 1, 1, this.color);
-        this.rightEar.draw(cnv);
-    
-        // Draw left ear
-        this.leftEar = new Oval(this.posx - this.size / 1.5, this.posy - this.size / 1.5, this.size / 2, 1, 1, this.color);
-        this.leftEar.draw(cnv);
-    
-        // Draw inner ears
-        ctx.fillStyle = "#fbe4d3"; // Light pink for inner ears
-        ctx.beginPath();
-        ctx.arc(this.posx - this.size / 1.5, this.posy - this.size / 1.5, this.size / 4, 0, 2 * Math.PI); // Left inner ear
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(this.posx + this.size / 1.5, this.posy - this.size / 1.5, this.size / 4, 0, 2 * Math.PI); // Right inner ear
-        ctx.fill();
-    
-        // Draw eyes
-        ctx.fillStyle = "black";
-        ctx.beginPath();
-        ctx.arc(this.posx - this.size / 4, this.posy - this.size / 8, this.size / 10, 0, 2 * Math.PI); // Left eye
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(this.posx + this.size / 4, this.posy - this.size / 8, this.size / 10, 0, 2 * Math.PI); // Right eye
-        ctx.fill();
-    
-        // Add white highlight on eyes
-        ctx.fillStyle = "white";
-        ctx.beginPath();
-        ctx.arc(this.posx - this.size / 4 + this.size / 20, this.posy - this.size / 8 - this.size / 20, this.size / 20, 0, 2 * Math.PI); // Left highlight
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(this.posx + this.size / 4 + this.size / 20, this.posy - this.size / 8 - this.size / 20, this.size / 20, 0, 2 * Math.PI); // Right highlight
-        ctx.fill();
-    
-        // Draw nose
-        ctx.fillStyle = "black";
-        ctx.beginPath();
-        ctx.arc(this.posx, this.posy + this.size / 8, this.size / 10, 0, 2 * Math.PI); // Nose
-        ctx.fill();
-    
-        // Draw mouth
-        ctx.strokeStyle = "black";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(this.posx - this.size / 10, this.posy + this.size / 4); // Start point of left curve
-        ctx.quadraticCurveTo(this.posx, this.posy + this.size / 3, this.posx + this.size / 10, this.posy + this.size / 4); // Smile
-        ctx.stroke();
-    }
-    
-    
+        const leftEar = new Oval(this.posx - this.r * 0.8, this.posy - this.r * 0.8, this.r * 0.5, this.hs, this.vs, this.color);
+        leftEar.draw(cnv);
+        
+
+        const rightEar = new Oval(this.posx + this.r * 0.8, this.posy - this.r * 0.8, this.r * 0.5, this.hs, this.vs, this.color);
+        rightEar.draw(cnv);
 
 
-    setPos(px,py){
-        super.setPos(px, py);
-        this.face.setPos(px,py);
-        this.rightEar.setPos(this.posx-this.size, this.posy-this.size);
-        this.rightEar.setPos(this.posx-this.size, this.posy-this.size);
+        const leftEarInner = new Oval(leftEar.posx,leftEar.posy, this.r * 0.2, this.hs, this.vs, "pink");
+        leftEarInner.draw(cnv);
+
+
+        const rightEarInner = new Oval(rightEar.posx, rightEar.posy, this.r * 0.2, this.hs, this.vs, "pink");
+        rightEarInner.draw(cnv);
+
+    
+        const leftEye = new Oval(this.posx - this.r * 0.4, this.posy - this.r * 0.2, this.r * 0.1, this.hs, this.vs, "black");
+        leftEye.draw(cnv);
+
+        const rightEye = new Oval(this.posx + this.r * 0.4, this.posy - this.r * 0.2, this.r * 0.1, this.hs, this.vs, "black");
+        rightEye.draw(cnv);
+  
+
+      const leftEyeShine = new Oval(leftEye.posx - this.r * 0.05, leftEye.posy - this.r * 0.05, this.r * 0.04, this.hs, this.vs, "white");
+      leftEyeShine.draw(cnv);
+
+
+
+      const rightEyeShine = new Oval(rightEye.posx - this.r * 0.05, rightEye.posy - this.r * 0.05, this.r * 0.04, this.hs, this.vs, "white");
+      rightEyeShine.draw(cnv);
+
+
+
+      const nose = new Oval(this.posx, this.posy + this.r * 0.2, this.r * 0.3, this.hs * 1.2, this.vs * 0.8, "black");
+      nose.draw(cnv);
+
+
+
+      const noseShine = new Oval(nose.posx - this.r * 0.12, nose.posy - this.r * 0.08, this.r * 0.06, this.hs, this.vs, "white");
+      noseShine.draw(cnv);
+
+
+      ctx.beginPath();
+      ctx.arc(this.posx - 20, this.posy + 32, 20, 0.1 * Math.PI, 0.8 * Math.PI);
+      ctx.stroke();
+      ctx.closePath();
+      ctx.beginPath();
+      ctx.arc(this.posx + 19, this.posy + 32, 20, 0.2 * Math.PI, 0.9 * Math.PI);
+      ctx.stroke();
+      ctx.closePath();
+    
+    
     }
-}
+
+
+  }
+  
 
 class Ghost extends DrawingObjects
 {
