@@ -3,7 +3,8 @@ import {
     Rect,        // Class for drawing rectangles
     Picture,     // Class for handling picture objects
     Oval,  
-    Ghost,      // Class for drawing ovals
+    Ghost, 
+    Estrela,     // Class for drawing ovals
     Heart,
     Bear       // Class for drawing heart shapes
     /* TODO: Import the classes for the remaining objects */
@@ -48,12 +49,15 @@ class FotoPrint {
         const h = new Heart(175, 30, 60, this.color);
         this.shpinDrawing.insert(h);
 
-        const B = new Bear(680, 200, 100, 1, 1, this.color); // px, py, raio, hs, vs, cor
+        const B = new Bear(680, 200, 100, 1, 1, "red"); // px, py, raio, hs, vs, cor
         this.shpinDrawing.insert(B);
 
 
-        const G = new Ghost(200, 200, 50, 1, 1, this.color); // px, py, raio, hs, vs, cor
+        const G = new Ghost(200, 200, 50, 1, 1, "blue"); // px, py, raio, hs, vs, cor
         this.shpinDrawing.insert(G);
+
+        const E = new Estrela(200, 360, 100, 1, 1,"yellow"); // px, py, raio, hs, vs, cor
+        this.shpinDrawing.insert(E);
 
 		/* TO DO */
 
