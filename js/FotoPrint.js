@@ -56,8 +56,8 @@ class FotoPrint {
         const G = new Ghost(200, 200, 50, 1, 1, "blue"); // px, py, raio, hs, vs, cor
         this.shpinDrawing.insert(G);
 
-        const E = new Estrela(200, 360, 100, 1, 1,"yellow"); // px, py, raio, hs, vs, cor
-        this.shpinDrawing.insert(E);
+        const E = new Estrela(200, 360, 100, 1, 1,"red"); // px, py, raio, hs, vs, cor
+        this.shpinDrawing.insert(E)
 
 		/* TO DO */
 
@@ -154,11 +154,11 @@ class FotoPrint {
             case 'H':
                 item = new Heart(obj.posx + 20, obj.posy + 20, obj.drx * 4, obj.color);
                 break;
-            case 'B': // Bear
+            case 'B': // Clonagem do Bear
                 item = new Bear(obj.posx + 20, obj.posy + 20, obj.r, obj.hs, obj.vs, obj.color);
                 break;
-            case 'G': // Ghost
-                item = new Ghost(obj.posx + 20, obj.posy + 20, obj.hs, obj.vs, obj.color);
+            case 'G': // Clonagem do Ghost
+                item = new Ghost(obj.posx + 20, obj.posy + 20, obj.r, obj.hs, obj.vs, obj.color);
                 break;
             case 'E': // Estrela
                 item = new Estrela(obj.posx + 20, obj.posy + 20, obj.r, obj.color);
@@ -168,6 +168,7 @@ class FotoPrint {
         }
         return item;
     }
+    
     
     
 
