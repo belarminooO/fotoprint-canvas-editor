@@ -122,17 +122,15 @@ class FotoPrint {
      * @returns {boolean} - Returns true if an object was inserted, false otherwise.
      */
     insertObj(mx, my) {
-        // Insert a cloned object into the pool based on mouse coordinates.
         return this.shpinDrawing.stuff.find((o, i, arr) => {
-            if(o.mouseOver(mx, my)) {
+            if (o.mouseOver(mx, my)) {
                 this.shpinDrawing.insert(this.cloneObj(o));
                 return true;
             }
             return false;
         });
-
-        /* TO DO */
     }
+    
 
     /**
      * Clones a drawing object based on its type.
@@ -141,9 +139,8 @@ class FotoPrint {
      * @throws {TypeError} - If the object type cannot be cloned.
      */
     cloneObj(obj) {
-        // Clone a drawing object based on its type.
         let item = {};
-
+    
         switch (obj.name) {
             case 'R':
                 item = new Rect(obj.posx + 20, obj.posy + 20, obj.w, obj.h, obj.color);
@@ -157,24 +154,22 @@ class FotoPrint {
             case 'H':
                 item = new Heart(obj.posx + 20, obj.posy + 20, obj.drx * 4, obj.color);
                 break;
-        case 'B':
-            item = new Bear(
-                obj.posx + 20, // Nova posição x
-                obj.posy + 20, // Nova posição y
-                obj.r,         // Raio do urso
-                obj.hs,        // Escala horizontal
-                obj.vs,        // Escala vertical
-                obj.color      // Cor do urso
-            );
-            break;
-            
-
- 
+            case 'B': // Bear
+                item = new Bear(obj.posx + 20, obj.posy + 20, obj.r, obj.hs, obj.vs, obj.color);
+                break;
+            case 'G': // Ghost
+                item = new Ghost(obj.posx + 20, obj.posy + 20, obj.hs, obj.vs, obj.color);
+                break;
+            case 'E': // Estrela
+                item = new Estrela(obj.posx + 20, obj.posy + 20, obj.r, obj.color);
+                break;
             default:
                 throw new TypeError('Cannot clone this type of object');
         }
         return item;
     }
+    
+    
 
     /* TO DO */
     /**
