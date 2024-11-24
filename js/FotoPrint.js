@@ -56,7 +56,7 @@ class FotoPrint {
         const G = new Ghost(200, 200, 50, 1, 1, "blue"); // px, py, raio, hs, vs, cor
         this.shpinDrawing.insert(G);
 
-        const E = new Estrela(200, 360, 100, 1, 1,"red"); // px, py, raio, hs, vs, cor
+        const E = new Estrela(200, 360, 100,"gold"); // px, py, raio, hs, vs, cor
         this.shpinDrawing.insert(E)
 
 		/* TO DO */
