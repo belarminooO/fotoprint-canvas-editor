@@ -10,33 +10,69 @@ let app = null;
  * @function
  * @returns {void}
  */
+
+
+
+
+
+
+
+
 function main() {
-    // Get the canvas element by its id
+    // Obtenha o elemento canvas e inicialize a aplicação
     const cnv = document.getElementById('canvas');
-
-    // Create a new instance of the FotoPrint class and draw the initial canvas rectangle
     app = new FotoPrint();
-    drawCanvasRect(cnv);  // Function to draw a canvas rectangle
+    drawCanvasRect(cnv);
 
-    // Initialize the FotoPrint app and draw objects on the canvas
-    app.init();           // Function to initialize the application with various drawing objects
-    app.drawObj(cnv);     // Function to draw all objects in the pool on the canvas
+    app.init();
+    app.drawObj(cnv);
 
-    // Add event listeners for the save-as-image and remove buttons
+    // Conectar os eventos de botões e ações do mouse
     document.getElementById('save-as-image').addEventListener('click', saveasimage);
     document.getElementById('remove').addEventListener('click', remove);
-
-    // Add event listeners for mouse actions: drag, double-click, and window resize
     cnv.addEventListener('mousedown', drag);
     cnv.addEventListener('dblclick', makenewitem);
 
+    // Listener para mudança de cor do background
+    document.getElementById('bgcolor').addEventListener('change', changeBackgroundColor);
+
     updateCanvasSize();
     window.addEventListener('resize', function () {
-        updateCanvasSize();  // Function to update the canvas size on window resize
+        updateCanvasSize();
     });
-
-    /*TO DO*/
 }
+
+
+
+
+
+// function main() {
+//     // Get the canvas element by its id
+//     const cnv = document.getElementById('canvas');
+
+//     // Create a new instance of the FotoPrint class and draw the initial canvas rectangle
+//     app = new FotoPrint();
+//     drawCanvasRect(cnv);  // Function to draw a canvas rectangle
+
+//     // Initialize the FotoPrint app and draw objects on the canvas
+//     app.init();           // Function to initialize the application with various drawing objects
+//     app.drawObj(cnv);     // Function to draw all objects in the pool on the canvas
+
+//     // Add event listeners for the save-as-image and remove buttons
+//     document.getElementById('save-as-image').addEventListener('click', saveasimage);
+//     document.getElementById('remove').addEventListener('click', remove);
+
+//     // Add event listeners for mouse actions: drag, double-click, and window resize
+//     cnv.addEventListener('mousedown', drag);
+//     cnv.addEventListener('dblclick', makenewitem);
+
+//     updateCanvasSize();
+//     window.addEventListener('resize', function () {
+//         updateCanvasSize();  // Function to update the canvas size on window resize
+//     });
+
+//     /*TO DO*/
+// }
 
 // Function to draw the canvas rectangle
 /**
@@ -241,7 +277,7 @@ function writeText() {
  */
 function changeColor() {
    
-}
+}   
 
 /* TO DO */
 /**
@@ -250,9 +286,24 @@ function changeColor() {
  * @name changeBackgroundColor
  * @returns {void}
  */
+
+
 function changeBackgroundColor() {
-    
+    // Obtém o valor do seletor de cor
+    const bgColor = document.getElementById('bgcolor').value;
+
+    // Atualiza a cor de fundo do canvas
+    const cnv = document.getElementById('canvas');
+    cnv.style.backgroundColor = bgColor;
+
+    // Atualiza o estado da aplicação, se necessário
+    app.BackgroundColor = bgColor;
+
+    // Redesenha o conteúdo do canvas
+    drawCanvasRect(cnv);
+    app.drawObj(cnv);
 }
+
 
 /* TO DO */
 /**

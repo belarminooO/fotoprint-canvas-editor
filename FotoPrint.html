@@ -15,20 +15,45 @@
 
     <!-- Include custom styling from a local CSS file -->
     <link rel="stylesheet" href="css/styling.css">
+    
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&family=Permanent+Marker&display=swap" rel="stylesheet">
 
-    <!-- Include JavaScript for the application logic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&family=Permanent+Marker&display=swap" rel="stylesheet">
+
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&family=Permanent+Marker&family=Protest+Revolution&family=Sixtyfour+Convergence&display=swap" rel="stylesheet">
+
+
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee+Spice&family=Permanent+Marker&family=Sixtyfour+Convergence&display=swap" rel="stylesheet">
+    
+    
     <script type="module" src="js/FotoPrintManager.js"></script>
 </head>
 
 <body>
     <!-- Header section with application title and description -->
-    <header class="text-center">
-        <h1><i class="bi bi-camera-fill"></i> FotoPrint <i class="bi bi-camera-fill"></i></h1>
-        <h2>Make your own photos!</h2>
+    <header class="text-center bgcolor-">
+        <h1 class="protest-revolution-regular"><i class="bi bi-camera-fill "></i> FotoPrint <i class="bi bi-camera-fill"></i></h1>
+        <div class="container"> 
+            <h2 class="text protest-revolution-regular ">Make your own photos!</h2>
+        </div>
+       
     </header>
 
     <!-- Button section with various actions -->
-    <div class="buttons d-flex flex-row flex-wrap align-items-end">
+    <div class="buttons d-flex flex-row flex-wrap align-items-end mt-4 mx-4">
         <!-- Button to save the canvas as an image -->
         <button id="save-as-image" class="btn btn-primary">
             <i class="bi bi-download"></i>
@@ -42,41 +67,49 @@
         </button>
 
         <!-- Button to insert text onto the canvas -->
-        <!-- <button id="insert-text" class="btn btn-success">
+        <button id="insert-text" class="btn btn-success">
             <i class="bi bi-file-text"></i>
             Insert Text
-        </button> -->
+        </button>
 
         <!-- Input for uploading a photo -->
-        <!-- <div>
+        <div>
             <label for="image-upload" class="form-label fw-bold">Upload photo</label>
             <input class="form-control" type="file" id="image-upload">
-        </div> -->
+        </div>
 
         <!-- Input for choosing the color of drawing objects -->
-        <!-- <div>
+        <div>
             <label for="color" class="form-label fw-bold">Object Color</label>
-            <input type="color" class="form-control form-control-color" id="color" title="Choose object color">
-        </div> -->
+            <input type="color" class="form-control form-control-color" id="color" title="Choose object color" value="#ffffff">
+        </div>
 
         <!-- Input for choosing the background color of the canvas -->
-        <!-- <div>
+        <div>
             <label for="bgcolor" class="form-label fw-bold">Background Color</label>
-            <input type="color" class="form-control form-control-color" id="bgcolor" title="Choose background color">
-        </div> -->
+            <input type="color" class="form-control form-control-color" id="bgcolor" title="Choose background color" value="#ffffff">
+        </div>
+
+
+
+
+
     </div>
+    
+   
+
 
     <!-- Section for displaying drawing objects on a canvas -->
-    <!-- <div>
-        <h3>Choose an object:</h3>
-        <canvas id="objects" width="800" height="100">
+    <div class="mt-4 p-4">
+        <h3 class="protest-revolution-regular">Choose an object:</h3>
+        <canvas class="mt-2"id="id="canvasObjects" width="800" height="100">
         </canvas>
-    </div> -->
+    </div>
 
     <!-- Section for displaying the main canvas for creating photos -->
-    <div>
+    <div class="protest-revolution-regular mt-4 " >
         <h3>Preview your photo:</h3>
-        <canvas id="canvas" width="800" height="480">
+        <canvas class="mt-2" id="canvas" width="800" height="480">
             Your browser doesn't recognize the canvas element
         </canvas>
     </div>

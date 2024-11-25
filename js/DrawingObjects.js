@@ -41,7 +41,7 @@ class DrawingObjects {
     }
 
     /**
-     * Abstract method that should be implemented by child classes to draw the object on the canvas.
+     * Abstract method that should be implemented by child classes to draw the object on the .
      * @param {CanvasRenderingContext2D} cnv - The canvas context where the object will be drawn.
      * @throws {TypeError} - This method should not be called from child classes.
      */
