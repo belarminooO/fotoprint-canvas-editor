@@ -28,7 +28,7 @@
 
 
 
-.container{display: inline-block;}
+#container{display: inline-block;}
 .text {
     font-size: clamp(2rem, 5vw, 2em);
     letter-spacing: clamp(2px, 1vw, 10px);

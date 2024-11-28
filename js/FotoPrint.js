@@ -29,6 +29,8 @@ class FotoPrint {
         // Creates a pool to manage drawing objects.
         this.shpinDrawing = new Pool(100);
 
+        this.objPool  = new Pool(25);
+
         // Default color for drawing objects.
         this.color = '#add8e6';
 
@@ -40,24 +42,38 @@ class FotoPrint {
      */
     init() {
         // Initialize the application with various drawing objects.
-        const r = new Rect(10, 20, 50, 50, this.color);
+        const r = new Rect(10, 25, 50, 50, this.color);
         this.shpinDrawing.insert(r);
+        this.objPool.insert(r);
 
-        const o = new Oval(100, 45, 25, 1, 1, this.color);
+        const o = new Oval(110, 50, 25, 1, 1, this.color);
         this.shpinDrawing.insert(o);
+        this.objPool.insert(o);
 
-        const h = new Heart(175, 30, 60, this.color);
+
+        const h = new Heart(190, 45, 60, this.color);
         this.shpinDrawing.insert(h);
+        this.objPool.insert(h);
 
-        const B = new Bear(680, 200, 100, 1, 1, "red"); // px, py, raio, hs, vs, cor
+
+        const B = new Bear(300,64, 40, 1, 1, "red"); // px, py, raio, hs, vs, cor
         this.shpinDrawing.insert(B);
+        this.objPool.insert(B);
 
 
-        const G = new Ghost(200, 200, 50, 1, 1, "blue"); // px, py, raio, hs, vs, cor
+
+        const G = new Ghost(420, 64, 32, 1, 1, "blue"); // px, py, raio, hs, vs, cor
         this.shpinDrawing.insert(G);
+        this.objPool.insert(G);
 
-        const E = new Estrela(200, 360, 100,"gold"); // px, py, raio, hs, vs, cor
-        this.shpinDrawing.insert(E)
+        
+
+
+
+        const E = new Estrela(550, 70, 50,"gold"); // px, py, raio, hs, vs, cor
+        this.shpinDrawing.insert(E);
+        this.objPool.insert(E);
+
 
 		/* TO DO */
 
@@ -73,6 +89,12 @@ class FotoPrint {
     drawObj(cnv) {
         // Draw all objects in the pool on the canvas.
         this.shpinDrawing.stuff.forEach(o => o.draw(cnv));
+    }
+
+
+    drawObjCnvObj(cnv) {
+        // Draw all objects in the pool on the canvas.
+        this.objPool.stuff.forEach(o => o.draw(cnv));
     }
 
     /**

@@ -467,6 +467,7 @@ class Bear extends DrawingObjects {
         this.r = r; // Raio da cabeça
         this.hs = hs; // Escala horizontal
         this.vs = vs; // Escala vertical
+
     }
 
     mouseOver(mx, my) {
@@ -515,11 +516,13 @@ class Bear extends DrawingObjects {
         // Desenhar sorriso
         const ctx = cnv.getContext("2d");
         ctx.beginPath();
-        ctx.arc(this.posx - 20, this.posy + 32, 20, 0.1 * Math.PI, 0.8 * Math.PI);
+        ctx.arc(this.posx - 20, this.posy-this.r+ 32, 20, 0.1 * Math.PI, 0.8 * Math.PI);
         ctx.stroke();
         ctx.beginPath();
-        ctx.arc(this.posx + 19, this.posy + 32, 20, 0.2 * Math.PI, 0.9 * Math.PI);
+        ctx.arc(this.posx + 19, this.posy-this.r + 32, 20, 0.2 * Math.PI, 0.9 * Math.PI);
         ctx.stroke();
+
+        //ctx.arc(this.posx, this.posy - this.r * 0.01, this.r * 0.3, 0,
     }
 }
 

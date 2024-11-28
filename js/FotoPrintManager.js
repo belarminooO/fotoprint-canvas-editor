@@ -17,10 +17,10 @@ let app = null;
 
 
 
-
 function main() {
     // Obtenha o elemento canvas e inicialize a aplicação
     const cnv = document.getElementById('canvas');
+
     app = new FotoPrint();
     drawCanvasRect(cnv);
 
@@ -39,8 +39,47 @@ function main() {
     updateCanvasSize();
     window.addEventListener('resize', function () {
         updateCanvasSize();
+
+
     });
-}
+
+        const cnvD = document.getElementById('canvasObjects');
+        
+        drawCanvasRect(cnvD);
+        app.drawObjCnvObj(cnvD);
+    }
+
+
+
+
+
+
+// function main() {
+//     // Obtenha o elemento canvas e inicialize a aplicação
+//     const cnv = document.getElementById('canvas');
+
+//     app = new FotoPrint();
+//     drawCanvasRect(cnv);
+
+//     app.init();
+//     app.drawObj(cnv);
+
+//     // Conectar os eventos de botões e ações do mouse
+//     document.getElementById('save-as-image').addEventListener('click', saveasimage);
+//     document.getElementById('remove').addEventListener('click', remove);
+//     cnv.addEventListener('mousedown', drag);
+//     cnv.addEventListener('dblclick', makenewitem);
+
+//     // Listener para mudança de cor do background
+//     document.getElementById('bgcolor').addEventListener('change', changeBackgroundColor);
+
+//     updateCanvasSize();
+//     window.addEventListener('resize', function () {
+//         updateCanvasSize();
+
+
+//     });
+// }
 
 
 
