@@ -548,10 +548,10 @@ class Ghost extends DrawingObjects {
 
     mouseOver(mx, my) {
         return (
-            mx > this.posx - this.r * 1.5 &&
-            mx < this.posx + this.r * 1.5 &&
-            my > this.posy - this.r &&
-            my < this.posy + this.r * 1.5
+            mx > this.posx - this.r * 1.5 * this.hs &&
+            mx < this.posx + this.r * 1.5 * this.hs &&
+            my > this.posy - this.r * this.vs &&
+            my < this.posy + this.r * 1.5 * this.vs
         );
 
 
@@ -568,44 +568,44 @@ class Ghost extends DrawingObjects {
         // Corpo do fantasma
         ctx.fillStyle = this.color;
         ctx.beginPath();
-        ctx.moveTo(this.posx - this.r * 1.5, this.posy + this.r); // Base esquerda
+        ctx.moveTo(this.posx - this.r * 1.5 * this.hs, this.posy + this.r * this.vs); // Base esquerda
 
         // Cantos superiores arredondados da cabeça
-        ctx.lineTo(this.posx - this.r * 1.5, this.posy);
+        ctx.lineTo(this.posx - this.r * 1.5 * this.hs, this.posy);
         ctx.quadraticCurveTo(
-            this.posx - this.r * 1.5,
-            this.posy - this.r,
-            this.posx - this.r * 0.5,
-            this.posy - this.r
+            this.posx - this.r * 1.5 * this.hs,
+            this.posy - this.r * this.vs,
+            this.posx - this.r * 0.5 * this.hs,
+            this.posy - this.r * this.vs
         );
-        ctx.lineTo(this.posx + this.r * 0.5, this.posy - this.r);
+        ctx.lineTo(this.posx + this.r * 0.5 * this.hs, this.posy - this.r * this.vs);
         ctx.quadraticCurveTo(
-            this.posx + this.r * 1.5,
-            this.posy - this.r,
-            this.posx + this.r * 1.5,
+            this.posx + this.r * 1.5 * this.hs,
+            this.posy - this.r * this.vs,
+            this.posx + this.r * 1.5 * this.hs,
             this.posy
         );
 
         // Base com formato ondulado
-        ctx.lineTo(this.posx + this.r * 1.5, this.posy + this.r);
-        ctx.lineTo(this.posx + this.r, this.posy + this.r * 0.5);
-        ctx.lineTo(this.posx + this.r * 0.5, this.posy + this.r);
-        ctx.lineTo(this.posx, this.posy + this.r * 0.5);
-        ctx.lineTo(this.posx - this.r * 0.5, this.posy + this.r);
-        ctx.lineTo(this.posx - this.r, this.posy + this.r * 0.5);
-        ctx.lineTo(this.posx - this.r * 1.5, this.posy + this.r);
+        ctx.lineTo(this.posx + this.r * 1.5 * this.hs, this.posy + this.r * this.vs);
+        ctx.lineTo(this.posx + this.r * this.hs, this.posy + this.r * 0.5 * this.vs);
+        ctx.lineTo(this.posx + this.r * 0.5 * this.hs, this.posy + this.r * this.vs);
+        ctx.lineTo(this.posx, this.posy + this.r * 0.5 * this.vs);
+        ctx.lineTo(this.posx - this.r * 0.5 * this.hs, this.posy + this.r * this.vs);
+        ctx.lineTo(this.posx - this.r * this.hs, this.posy + this.r * 0.5 * this.vs);
+        ctx.lineTo(this.posx - this.r * 1.5 * this.hs, this.posy + this.r * this.vs);
         ctx.fill();
         ctx.closePath();
 
         // Olhos
-        const leftEye = new Oval(this.posx - this.r * 0.9, this.posy - this.r * 0.05, this.r * 0.2, this.hs*1.5, this.vs*1.5, "white");
-        const rightEye = new Oval(this.posx + this.r * 0.9, this.posy - this.r * 0.05, this.r * 0.2, this.hs*1.5, this.vs*1.5, "white");
+        const leftEye = new Oval(this.posx - this.r * 0.9 * this.hs, this.posy - this.r * 0.05 * this.vs, this.r * 0.2 * this.hs, this.hs * 1.5, this.vs * 1.5, "white");
+        const rightEye = new Oval(this.posx + this.r * 0.9 * this.hs, this.posy - this.r * 0.05 * this.vs, this.r * 0.2 * this.hs, this.hs * 1.5, this.vs * 1.5, "white");
         leftEye.draw(cnv);
         rightEye.draw(cnv);
 
         // Brilho dos olhos
-        const leftEyeShine = new Oval(leftEye.posx - this.r * 0.1, leftEye.posy + this.r * 0.13, this.r * 0.08, this.hs*1.25, this.vs*1.25, "black");
-        const rightEyeShine = new Oval(rightEye.posx - this.r *  0.1, rightEye.posy + this.r * 0.13, this.r * 0.08, this.hs*1.25, this.vs*1.25, "black");
+        const leftEyeShine = new Oval(leftEye.posx - this.r * 0.1 * this.hs, leftEye.posy + this.r * 0.13 * this.vs, this.r * 0.08 * this.hs, this.hs * 1.25, this.vs * 1.25, "black");
+        const rightEyeShine = new Oval(rightEye.posx - this.r * 0.1 * this.hs, rightEye.posy + this.r * 0.13 * this.vs, this.r * 0.08 * this.hs, this.hs * 1.25, this.vs * 1.25, "black");
         leftEyeShine.draw(cnv);
         rightEyeShine.draw(cnv);
 

@@ -39,6 +39,8 @@ function main() {
 
     document.getElementById('color').addEventListener('change', changeColor);
 
+    document.getElementById('objSize').addEventListener('change', changeobjSize);
+
 
     updateCanvasSize();
     window.addEventListener('resize', function () {
@@ -406,7 +408,7 @@ function changeColor() {
     console.log(newColor);
     app.changeLastObjectColor(newColor);
     const cnv = document.getElementById('canvas');
-    drawCanvasRect(cnv); // Limpa e redesenha o canvas
+    drawCanvasRect(cnv); 
     app.drawObj(cnv);
 }
 
@@ -436,6 +438,16 @@ function changeBackgroundColor() {
     drawCanvasRect(cnv);
     app.drawObj(cnv);
 }
+
+
+function changeobjSize(){
+    const objSize = document.getElementById('objSize').value;
+    console.log(objSize);
+    app.changeLastObjectSize(objSize);
+    const cnv = document.getElementById('canvas');
+    drawCanvasRect(cnv); 
+    app.drawObj(cnv);
+}   
 
 
 /* TO DO */

@@ -451,10 +451,21 @@ class FotoPrint {
             console.log("Nenhum objeto disponível para alterar a cor.");
         }
     }
+
+
+
+    changeLastObjectSize(newSize) {
+        console.log("Entrou no método de alteração de tamanho");
+        if (this.shpinDrawing.stuff.length > 0) {
+            const lastObject = this.shpinDrawing.stuff[this.shpinDrawing.stuff.length - 1];
+            lastObject.hs = newSize; 
+            lastObject.vs = newSize; 
+            console.log(`Tamanho do último objeto alterado para: ${newSize}`);
+        } else {
+            console.log("Nenhum objeto disponível para alterar o tamanho.");
+        }
+    }
     
-
-
-
 
 }
 
