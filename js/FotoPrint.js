@@ -133,14 +133,10 @@ class FotoPrint {
      * Removes the last object from the pool.
      */
     removeObj() {
-        if (this.shpinDrawing.stuff.length > 0) {
-            console.log("remove");
-            this.shpinDrawing.remove(); // Remove o último objeto.
-        } else {
-            console.log("No objects to remove."); // Diagnóstico
-        }
+        // Remove the last object from the pool.
+        this.shpinDrawing.remove();
     }
-    
+
     /**
      * Inserts a cloned object into the pool based on mouse coordinates.
      * @param {number} mx - The x-coordinate of the mouse.
@@ -426,6 +422,39 @@ class FotoPrint {
         console.log(this.selectedItem.color + "asdsa");
         return item;
     }
+
+
+
+
+    changeColorLastObject(newColor) {
+        if (this.shpinDrawing.stuff.length !== 0) {
+            // Acessa o último objeto
+            const lastObject = this.shpinDrawing.stuff[this.shpinDrawing.stuff.length - 1];
+            
+            // Atualiza a cor do objeto
+            lastObject.color = newColor;
+    
+            // Confirma a mudança no console
+            console.log(`Changed color of the last object to ${newColor}`);
+        } else {
+            alert('No objects in the pool to change color');
+        }
+    }
+    
+    changeLastObjectColor(newColor) {
+        console.log("entrou");
+        if (this.shpinDrawing.stuff.length > 0) {
+            const lastObject = this.shpinDrawing.stuff[this.shpinDrawing.stuff.length - 1];
+            lastObject.color = newColor; // Atualiza a cor
+            console.log(`Cor do último objeto alterada para: ${newColor}`);
+        } else {
+            console.log("Nenhum objeto disponível para alterar a cor.");
+        }
+    }
+    
+
+
+
 
 }
 

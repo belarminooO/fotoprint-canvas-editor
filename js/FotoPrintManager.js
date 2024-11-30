@@ -20,8 +20,7 @@ let app = null;
 function main() {
     // Obtenha o elemento canvas e inicialize a aplicação
     const cnv = document.getElementById('canvas');
-
-    app = new FotoPrint();
+    app = new FotoPrint(); 
     drawCanvasRect(cnv);
 
     app.init();
@@ -38,7 +37,8 @@ function main() {
     // Listener para mudança de cor do background
     document.getElementById('bgcolor').addEventListener('change', changeBackgroundColor);
 
-    document.getElementById('color').addEventListener('change',changeColor );
+    document.getElementById('color').addEventListener('change', changeColor);
+
 
     updateCanvasSize();
     window.addEventListener('resize', function () {
@@ -402,10 +402,15 @@ function writeText() {
  * Changes the color of the selected object and updates the canvas and object selectors.
  */
 function changeColor() {
-    const Color = document.getElementById('color').value;
+    const newColor = document.getElementById('color').value;
+    console.log(newColor);
+    app.changeLastObjectColor(newColor);
+    const cnv = document.getElementById('canvas');
+    drawCanvasRect(cnv); // Limpa e redesenha o canvas
+    app.drawObj(cnv);
+}
 
-   
-}   
+
 
 /* TO DO */
 /**
