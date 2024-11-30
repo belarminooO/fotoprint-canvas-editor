@@ -133,10 +133,14 @@ class FotoPrint {
      * Removes the last object from the pool.
      */
     removeObj() {
-        // Remove the last object from the pool.
-        this.shpinDrawing.remove();
+        if (this.shpinDrawing.stuff.length > 0) {
+            console.log("remove");
+            this.shpinDrawing.remove(); // Remove o último objeto.
+        } else {
+            console.log("No objects to remove."); // Diagnóstico
+        }
     }
-
+    
     /**
      * Inserts a cloned object into the pool based on mouse coordinates.
      * @param {number} mx - The x-coordinate of the mouse.

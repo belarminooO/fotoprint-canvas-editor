@@ -31,12 +31,14 @@ function main() {
 
     // Conectar os eventos de botões e ações do mouse
     //document.getElementById('save-as-image').addEventListener('click', saveasimage);
-    //document.getElementById('remove').addEventListener('click', remove);
+    document.getElementById('remove').addEventListener('click', remove);
     //cnv.addEventListener('mousedown', drag);
     //cnv.addEventListener('dblclick', makenewitem);
 
     // Listener para mudança de cor do background
     document.getElementById('bgcolor').addEventListener('change', changeBackgroundColor);
+
+    document.getElementById('color').addEventListener('change',changeColor );
 
     updateCanvasSize();
     window.addEventListener('resize', function () {
@@ -400,6 +402,8 @@ function writeText() {
  * Changes the color of the selected object and updates the canvas and object selectors.
  */
 function changeColor() {
+    const Color = document.getElementById('color').value;
+
    
 }   
 
