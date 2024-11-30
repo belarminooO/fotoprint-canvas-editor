@@ -253,7 +253,7 @@ class FotoPrint {
                     obj.posx + offsetx,
                     obj.posy + offsety,
                     obj.drx * 4,
-                    color
+                    obj.color
                 );
                 break;
     
@@ -375,116 +375,54 @@ class FotoPrint {
         let hilight;
         if (this.selectedItem == null) return null;
         else if (this.selectedItem.name == "P") {
-
-       "selectedItem certo"
-          hilight = new Rect(
-            293,
-            45,
-            this.selectedItem.w + 14,
-            this.selectedItem.h + 10,
-            "orange",
-            true
-          );
-          hilight.draw(cnv);
+            hilight = new Rect(
+                293,
+                45,
+                this.selectedItem.w + 14,
+                this.selectedItem.h + 10,
+                "orange",
+                true
+            );
+            hilight.draw(cnv);
         } else {
-            
             console.log("selectedItem errado");
-          hilight = this.cloneObj(this.selectedItem, 1, 1, "orange", true);
-          hilight.draw(cnv);
-          hilight = this.cloneObj(this.selectedItem, -1, -1, "orange", true);
-          hilight.draw(cnv);
-          hilight = this.cloneObj(this.selectedItem, -2, -2, "orange", true);
-          hilight.draw(cnv);
-          hilight = this.cloneObj(this.selectedItem, 2, -2, "orange", true);
-          hilight.draw(cnv);
+            hilight = this.makeObj(this.selectedItem.posx + 2, this.selectedItem.posy + 2, this.selectedItem.r, this.selectedItem.hs, this.selectedItem.vs, "black"); 
+            hilight.draw(cnv);
         }
     }
-
     
+    makeObj(x, y, r, hs, vs, color) {
+        let item;
 
-    makeObj(x, y) {
-        let item = {};
-    
         switch (this.selectedItem.name) {
-        
-          case "R":
-            item = new Rect(
-              x,
-              y,
-              this.selectedItem.w,
-              this.selectedItem.h,
-              this.selectedItem.color
-            );
-            break;
-    
-          case "P":
-            item = new Picture(
-              x,
-              y,
-              this.selectedItem.w,
-              this.selectedItem.h,
-              this.selectedItem.impath
-            );
-            break;
-    
-          case "O":
-            item = new Oval(
-              x,
-              y,
-              this.selectedItem.r,
-              this.selectedItem.hor,
-              this.selectedItem.ver,
-              this.selectedItem.color
-            );
-            break;
-    
-          case "H":
-            item = new Heart(x, y, this.selectedItem.drx * 4, this.ObjColor);
-            break;
-    
-          case "B":
-            item = new Bear(
-              x,
-              y,
-              this.selectedItem.r,
-              this.selectedItem.hs,
-              this.selectedItem.vs,
-              this.color
-            );
-            break;
-    
-          case "G":
-            item = new Ghost(
-              x,
-              y,
-              this.selectedItem.r,
-              this.selectedItem.hs,
-              this.selectedItem.vs,
-              this.selectedItem.color
-            );
-            break;
-            
-         case "E":
-                item = new Estrela(
-                    x,
-                    y,
-                    this.selectedItem.r,
-                    this.selectedItem.hs,
-                    this.selectedItem.vs,
-                    this.selectedItem.color
-                    );
+            case "R":
+                item = new Rect(x, y, this.selectedItem.w, this.selectedItem.h, color);
                 break;
-    
-          case "T":
-            item = new Text(this.posx, this.posy, this.text, this.ObjColor);
-            break;
-    
-          default:
-            throw new TypeError("Can not clone this type of object");
+            case "O":
+                item = new Oval(x, y, 25, 1, 1, color);
+                break;
+            case "H":
+                item = new Heart(x, y, this.selectedItem.drx * 4, color);
+                break;
+            case "B":
+                item = new Bear(x, y, r, hs, vs, color);
+                break;
+            case "G":
+                item = new Ghost(x, y, 32, 1, 1, color);
+                break;
+            case "E":
+                item = new Estrela(x, y, 50, 1, 1, color);
+                break;
+            case "T":
+                item = new Text(x, y, this.selectedItem.text, color);
+                break;
+            default:
+                throw new TypeError("Cannot clone this type of object");
         }
-        console.log(this.selectedItem.color );
+        console.log(this.selectedItem.color + "asdsa");
         return item;
-      }
+    }
+
 }
 
 
