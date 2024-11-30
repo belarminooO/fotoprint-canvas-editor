@@ -26,12 +26,14 @@ function main() {
 
     app.init();
     app.drawObj(cnv);
+    cnv.addEventListener("dblclick", makenewitem, false);
+    cnv.addEventListener("mousedown", drag, false);
 
     // Conectar os eventos de botões e ações do mouse
-    document.getElementById('save-as-image').addEventListener('click', saveasimage);
-    document.getElementById('remove').addEventListener('click', remove);
-    cnv.addEventListener('mousedown', drag);
-    cnv.addEventListener('dblclick', makenewitem);
+    //document.getElementById('save-as-image').addEventListener('click', saveasimage);
+    //document.getElementById('remove').addEventListener('click', remove);
+    //cnv.addEventListener('mousedown', drag);
+    //cnv.addEventListener('dblclick', makenewitem);
 
     // Listener para mudança de cor do background
     document.getElementById('bgcolor').addEventListener('change', changeBackgroundColor);
@@ -47,7 +49,64 @@ function main() {
         
         drawCanvasRect(cnvD);
         app.drawObjCnvObj(cnvD);
+        cnvD.addEventListener("click", selectitem, false);
     }
+
+    
+// function main() {
+//     // Obtenha o elemento canvas e inicialize a aplicação
+//     const cnvS = document.getElementById('canvasObjects');
+//     drawCanvasRect(cnvS);
+//     app = new FotoPrint();
+//     app.init();
+//     app.drawObjCnvObj(cnvS);
+//     cnvS.addEventListener("click", selectitem, false);
+
+
+
+
+// }
+
+
+
+
+function selectitem(ev) {
+    let mx = null;
+    let my = null;
+    const cnv = document.getElementById("canvasObjects");
+
+    const [xPos, yPos] = getMouseCoord(cnv);
+    mx = ev.x - xPos;
+    my = ev.y - yPos;
+
+
+
+    // Redesenha o canvas
+    app.selectObj(mx, my);
+    drawCanvasRect(cnv);
+    app.highlight(cnv); // Realça o objeto se houver um selecionado
+    app.drawObjCnvObj(cnv);
+}
+
+
+
+    function drawselected(ev) {
+        let mx = null;
+        let my = null;
+        let cnv = document.getElementById("canvas");
+      
+        let xPos = 0;
+        let yPos = 0;
+        [xPos, yPos] = getMouseCoord(cnv);
+        mx = ev.x - xPos;
+        my = ev.y - yPos;
+      
+        if (app.insertSelectedObj(mx, my)) {
+          drawCanvasRect(cnv);
+          app.drawObj(cnv);
+        }
+      }
+      
 
 
 
@@ -185,22 +244,48 @@ function drop() {
  * Creates a new item on the canvas at the position of the mouse click event.
  * @param {MouseEvent} ev - The mouse click event.
  */
+// function makenewitem(ev) {
+//     let mx = null;
+//     let my = null;
+//     const cnv = document.getElementById('canvas');
+
+//     // Calculate mouse coordinates relative to the canvas
+//     let xPos = 0;
+//     let yPos = 0;
+//     [xPos, yPos] = getMouseCoord(cnv);
+//     mx = ev.x - xPos;
+//     my = ev.y - yPos;
+
+//     // If insertion is successful, redraw canvas rectangle and draw objects
+//     if (app.insertObj(mx, my)) {
+//         drawCanvasRect(cnv);
+//         app.drawObj(cnv);
+//       } else {
+//         if (app.isSelected) {
+//           drawselected(ev);
+//         }
+//       }
+// }
+
 function makenewitem(ev) {
     let mx = null;
     let my = null;
-    const cnv = document.getElementById('canvas');
-
-    // Calculate mouse coordinates relative to the canvas
+    let cnv = document.getElementById("canvas");
+  
     let xPos = 0;
     let yPos = 0;
     [xPos, yPos] = getMouseCoord(cnv);
     mx = ev.x - xPos;
     my = ev.y - yPos;
-
-    // If insertion is successful, redraw canvas rectangle and draw objects
+    console.log("makenewitem");
     if (app.insertObj(mx, my)) {
-        drawCanvasRect(cnv);
-        app.drawObj(cnv);
+      drawCanvasRect(cnv);
+      app.drawObj(cnv);
+    } else {
+      if (app.isSelected) {
+        console.log("seasdsadsadadsfvdcv");
+        drawselected(ev);
+      }
     }
 }
 

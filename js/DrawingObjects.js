@@ -99,6 +99,7 @@ class Rect extends DrawingObjects {
         // Set the width, height, and color properties for the Rect instance.
         this.w = w;
         this.h = h;
+        this.color = c;
     }
 
     /**
@@ -261,6 +262,7 @@ class Oval extends DrawingObjects {
         this.radsq = r * r; // Square of the radius (used for mouse-over check)
         this.hor = hs; // Horizontal scaling factor
         this.ver = vs; // Vertical scaling factor
+        this.color = c;
     }
 
     /**
@@ -327,6 +329,7 @@ class Heart extends DrawingObjects {
         this.drx = w / 4; // Half of the width (radius)
         this.radsq = this.drx * this.drx; // Square of the radius (used for mouse-over check)
         this.ang = 0.25 * Math.PI; // Angle for drawing the arcs
+        this.color = c;
     }
 
     /**
@@ -467,6 +470,7 @@ class Bear extends DrawingObjects {
         this.r = r; // Raio da cabeça
         this.hs = hs; // Escala horizontal
         this.vs = vs; // Escala vertical
+        this.color = c;
 
     }
 
@@ -539,6 +543,7 @@ class Ghost extends DrawingObjects {
         this.r = r; // Raio base para proporções
         this.hs = hs; // Escala horizontal
         this.vs = vs; // Escala vertical
+        this.color = c;
     }
 
     mouseOver(mx, my) {
@@ -621,7 +626,6 @@ class Ghost extends DrawingObjects {
 
 
 
-// ... existing code ...
 class Estrela extends DrawingObjects {
     /**
      * Cria uma nova instância da classe Estrela.
@@ -630,14 +634,16 @@ class Estrela extends DrawingObjects {
      * @param {number} py - A coordenada y do centro da estrela.
      * @param {number} r - O raio da estrela.
      * @param {string} c - A cor da estrela.
+     * @param {number} hs - A escala horizontal (fator de escala no eixo X).
+     * @param {number} vs - A escala vertical (fator de escala no eixo Y).
      */
-    constructor(px, py, r, c) {
+    constructor(px, py, r, hs, vs,c) {
         super(px, py, c, 'E'); // Chama o construtor da classe pai
-        this.r = r; // Raio da estrela
+        this.r = r;  // Raio original da estrela
+        this.hs = hs;  // Escala horizontal
+        this.vs = vs;  // Escala vertical
+        this.color = c;
     }
-    
-    // ... existing code ...
-
 
     /**
      * Verifica se o mouse está sobre a estrela.
@@ -646,12 +652,12 @@ class Estrela extends DrawingObjects {
      * @returns {boolean} - Verdadeiro se o mouse está sobre a estrela, falso caso contrário.
      */
     mouseOver(mx, my) {
-        // Verifica se o mouse está dentro de um quadrado delimitador da estrela
+        // Considerando as escalas horizontal e vertical ao verificar se o mouse está sobre a estrela
         return (
-            mx > this.posx - this.r * 1.5 &&
-            mx < this.posx + this.r * 1.5 &&
-            my > this.posy - this.r * 1.5 &&
-            my < this.posy + this.r * 1.5
+            mx > this.posx - this.r * 1.5 * this.hs &&
+            mx < this.posx + this.r * 1.5 * this.hs &&
+            my > this.posy - this.r * 1.5 * this.vs &&
+            my < this.posy + this.r * 1.5 * this.vs
         );
     }
 
@@ -664,16 +670,17 @@ class Estrela extends DrawingObjects {
         ctx.fillStyle = this.color; // Usar a cor da estrela
 
         ctx.beginPath();
-        const spikes = 21; // Reduced number of segments for less detail
-        const outerRadius = this.r; // Raio externo
-        const innerRadius = this.r / 2; // Raio interno
-        const spiralFactor = 0.1; // Fator de espiral
+        const spikes = 21; // Número de pontas da estrela
+        const outerRadius = this.r * this.hs;  // Raio externo considerando a escala horizontal
+        const innerRadius = this.r * this.vs / 2;  // Raio interno considerando a escala vertical
+        const spiralFactor = 0.1; // Fator de espiral para as pontas
 
         for (let i = 0; i < spikes; i++) {
             const angle = (i * (2 * Math.PI / spikes)); // Ângulo para cada segmento
             const currentOuterRadius = outerRadius + i * spiralFactor; // Raio externo em espiral
             const currentInnerRadius = innerRadius + i * spiralFactor; // Raio interno em espiral
 
+            // Aplicar as escalas para distorcer a forma da estrela
             ctx.lineTo(this.posx + Math.cos(angle) * currentOuterRadius, this.posy - Math.sin(angle) * currentOuterRadius);
             ctx.lineTo(this.posx + Math.cos(angle + (Math.PI / spikes)) * currentInnerRadius, this.posy - Math.sin(angle + (Math.PI / spikes)) * currentInnerRadius);
         }
@@ -681,13 +688,13 @@ class Estrela extends DrawingObjects {
         ctx.closePath();
         ctx.fill();
 
-        // Adicionando olhos
-        const eyeRadius = this.r * 0.1; // Raio dos olhos
-        const leftEyeX = this.posx - this.r * 0.3; // Posição do olho esquerdo
-        const rightEyeX = this.posx + this.r * 0.3; // Posição do olho direito
-        const eyeY = this.posy - this.r * 0.2; // Posição vertical dos olhos
+        // Desenhando os olhos da estrela
+        const eyeRadius = this.r * 0.1 * this.hs; // Raio dos olhos, ajustado pela escala horizontal
+        const leftEyeX = this.posx - this.r * 0.3 * this.hs; // Posição do olho esquerdo ajustada pela escala horizontal
+        const rightEyeX = this.posx + this.r * 0.3 * this.hs; // Posição do olho direito ajustada pela escala horizontal
+        const eyeY = this.posy - this.r * 0.2 * this.vs; // Posição vertical dos olhos ajustada pela escala vertical
 
-        // Desenhar olhos
+        // Desenhando os olhos
         ctx.fillStyle = "black"; // Cor dos olhos
         ctx.beginPath();
         ctx.arc(leftEyeX, eyeY, eyeRadius, 0, 2 * Math.PI);
@@ -700,23 +707,22 @@ class Estrela extends DrawingObjects {
         ctx.fillStyle = "white"; // Cor do brilho
         const shineRadius = eyeRadius * 0.4; // Raio do brilho
 
-        // Create and draw the shine for the left eye
+        // Criando e desenhando o brilho para o olho esquerdo
         const leftEyeShine = new Oval(leftEyeX - eyeRadius * 0.3, eyeY - eyeRadius * 0.3, shineRadius, this.hs, this.vs, "white");
         leftEyeShine.draw(cnv);
 
-        // Create and draw the shine for the right eye
+        // Criando e desenhando o brilho para o olho direito
         const rightEyeShine = new Oval(rightEyeX + eyeRadius * 0.3, eyeY - eyeRadius * 0.3, shineRadius, this.hs, this.vs, "white");
         rightEyeShine.draw(cnv);
 
-        // Adicionando sorriso
+        // Desenhando o sorriso
         ctx.beginPath();
-        ctx.arc(this.posx, this.posy - this.r * 0.01, this.r * 0.3, 0, Math.PI, false); // Sorriso
+        ctx.arc(this.posx, this.posy - this.r * 0.01 * this.vs, this.r * 0.3 * this.hs, 0, Math.PI, false); // Sorriso ajustado pelas escalas
         ctx.strokeStyle = "black"; // Cor do sorriso
         ctx.lineWidth = 2; // Largura da linha do sorriso
         ctx.stroke(); // Desenha o sorriso
     }
 }
-
 
 
 
