@@ -28,6 +28,12 @@
       </ul>
     </li>
     <li><a href="#architecture">Architecture</a></li>
+    <li>
+      <a href="#how-it-works">How It Works</a>
+      <ul>
+        <li><a href="#moving-an-object">Moving an Object</a></li>
+      </ul>
+    </li>
     <li><a href="#lessons-learned">Lessons Learned</a></li>
     <li>
       <a href="#getting-started">Getting Started</a>
@@ -110,6 +116,13 @@ flowchart LR
     P --> D[DrawingObjects.js]
     D --> C[Canvas]
 ```
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
+---
+
+<!-- HOW IT WORKS -->
+## How It Works
 
 ### Moving an Object
 
