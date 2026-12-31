@@ -6,7 +6,7 @@ globalThis.Image = class {
     addEventListener() {}
 };
 
-const { FotoPrint, Pool } = await import('../TP_4/FotoPrint/js/FotoPrint.js');
+const { FotoPrint, Pool } = await import('../js/FotoPrint.js');
 
 function createApp() {
     const app = new FotoPrint();
