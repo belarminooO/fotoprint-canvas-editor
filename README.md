@@ -47,22 +47,20 @@
 <!-- ABOUT THE PROJECT -->
 ## About The Project
 
+**FotoPrint** is a small image editor that runs in the browser. The user chooses shapes and drawings, writes text, uploads photos, moves everything with the mouse and saves the result as a PNG image.
+
+The project was developed from scratch in **2024** for the *Multimedia Content Production (Produção de Conteúdos Multimédia)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**. The goal was to learn how an editor works inside, because a canvas only stores pixels: it does not know that there is a heart or a sun on it.
+
+For this reason, the application keeps its own list of objects. Each one knows its position, size and colour, how to draw itself and whether the pointer is over it. When something changes, the canvas is cleaned and all the objects are drawn again, in order.
+
 <div align="center">
-  <a href="preview/fotoprint.mp4"><img src="preview/fotoprint.gif" alt="FotoPrint demo" width="800"></a>
+  <a href="preview/fotoprint.mp4"><img src="preview/fotoprint.webp" alt="FotoPrint: placing, moving and saving objects" width="800"></a>
   <br>
   <a href="preview/fotoprint.mp4">Click here to watch/download the video demo »</a>
 </div>
 
-This repository contains **FotoPrint**, an academic project developed from scratch in **2024** for the *Multimedia Content Production (Produção de Conteúdos Multimédia)* course at **[ISEL (Instituto Superior de Engenharia de Lisboa)](https://www.isel.pt/)**.
-
-The primary goal of this project is to learn how an editor works inside: drawing objects, finding the one under the pointer, moving it and saving the result.
-
 > [!NOTE]
 > The project was revised after the course: uploaded pictures, resizing, PNG export and automated tests were added.
-
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
-
----
 
 ### Built With
 
@@ -78,18 +76,26 @@ The primary goal of this project is to learn how an editor works inside: drawing
 
 ### Features & Key Highlights
 
-**Objects Palette:** choose a shape and place it on the canvas.
+**Objects Palette:** square, circle, heart, bear, ghost and sun. Choose one and place it on the canvas.
+
+<div align="center">
+  <img src="preview/fotoprint.png" alt="Editor with shapes, text and an uploaded picture" width="800">
+  <br>
+  <em>Editor with shapes, text and an uploaded picture</em>
+</div>
 
 **Text and Pictures:** write text or upload an image, which keeps its proportions.
 
-**Drag and Resize:** the selected object comes to the front and follows the pointer.
+**Drag and Resize:** the selected object comes to the front, follows the pointer and changes its size.
+
+**Colours:** change the colour of the objects and of the background.
 
 **Save as PNG:** the drawing can be downloaded as an image.
 
 <div align="center">
-  <img src="preview/fotoprint.png" alt="FotoPrint with shapes, text and an uploaded picture" width="800">
+  <img src="preview/canvas.png" alt="The final image" width="800">
   <br>
-  <em>FotoPrint with shapes, text and an uploaded picture</em>
+  <em>The final image</em>
 </div>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -108,6 +114,25 @@ flowchart LR
     D --> C[Canvas]
 ```
 
+### Moving an Object
+
+```mermaid
+sequenceDiagram
+    actor U as User
+    participant M as FotoPrintManager
+    participant F as FotoPrint
+    participant P as Pool of objects
+    U->>M: Press the mouse button
+    M->>F: Pointer position in the canvas
+    F->>P: Which object is under it?
+    P-->>F: The one on top
+    loop while dragging
+        U->>M: Move the mouse
+        M->>F: New position
+        F->>F: Clean the canvas and draw all objects
+    end
+```
+
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ---
@@ -117,6 +142,8 @@ flowchart LR
 
 * **Canvas coordinates:** pointer positions must be converted to the canvas space, or dragging fails on scrolled and resized pages.
 * **One interface for all shapes:** every object knows how to draw itself and whether the pointer is over it.
+* **Order is depth:** the last object drawn is on top, so the search for the clicked object starts at the end of the list.
+* **Complex drawings are simple shapes:** the bear and the ghost are only circles, lines and curves.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
