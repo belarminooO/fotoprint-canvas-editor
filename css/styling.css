@@ -30,8 +30,8 @@
 
 #container{display: inline-block;}
 .text {
-    font-size: clamp(2rem, 5vw, 2em);
-    letter-spacing: clamp(2px, 1vw, 10px);
+    font-size: clamp(1.4rem, 5vw, 2rem);
+    letter-spacing: clamp(0px, 0.8vw, 10px);
     font-family:protest-revolution-regular; 
     border-right: 5px solid;
     width: 100%;
@@ -124,3 +124,18 @@ canvas {
     margin-bottom: 20px;
 }
 
+/* Barra de ferramentas e texto de ajuda */
+.buttons,
+.help {
+    color: #fff;
+}
+
+/* Em ecras pequenos a paleta de objetos desliza na horizontal */
+.objects-container {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.objects-container canvas {
+    max-width: none;
+}

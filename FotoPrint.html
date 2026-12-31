@@ -91,7 +91,7 @@
         </div>
 
         <div>
-            <label for="customRange1" class="form-label fw-bold">Obj Size</label>
+            <label for="customRange1" class="form-label fw-bold">Object Size</label>
             <input type="range" class="form-range" min="0.7" max="1.5" id="objSize" value="1" step="0.1">
         </div>
 
@@ -105,12 +105,14 @@
     <!-- Section for displaying drawing objects on a canvas -->
     <div class="mt-4 p-4">
         <h3 class="protest-revolution-regular">Choose an object:</h3>
-        <canvas class="mt-2" id="canvasObjects" width="800" height="126">
-        </canvas>
+        <p class="help">Click an object to select it and double-click the photo to place it. Drag to move it.</p>
+        <div class="objects-container">
+            <canvas class="mt-2" id="canvasObjects" width="800" height="126"></canvas>
+        </div>
     </div>
 
     <!-- Section for displaying the main canvas for creating photos -->
-    <div class="protest-revolution-regular mt-4 " >
+    <div class="protest-revolution-regular mt-4 p-4">
         <h3>Preview your photo:</h3>
         <canvas class="mt-2" id="canvas" width="800" height="480">
             Your browser doesn't recognize the canvas element

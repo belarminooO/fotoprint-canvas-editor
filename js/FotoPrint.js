@@ -6,8 +6,8 @@ import {
     Ghost, 
     Estrela,     // Class for drawing ovals
     Heart,
-    Bear       // Class for drawing heart shapes
-    /* TODO: Import the classes for the remaining objects */
+    Bear,        // Class for drawing bears
+    TextObject   // Class for drawing text
 } from "./DrawingObjects.js";
 
 /**
@@ -36,7 +36,8 @@ class FotoPrint {
 
         this.isSelected = false;
 
-        /*TO DO*/
+        // Cor de fundo da fotografia
+        this.backgroundColor = '#ffffff';
     }
 
     /**
@@ -290,6 +291,16 @@ class FotoPrint {
                 );
                 break;
     
+            case "T":
+                item = new TextObject(
+                    obj.posx + offsetx,
+                    obj.posy + offsety,
+                    obj.text,
+                    obj.fontSize,
+                    obj.color
+                );
+                break;
+
             default:
                 throw new TypeError("Cannot clone this type of object");
         }
@@ -312,12 +323,10 @@ class FotoPrint {
         for (let i = endpt; i >= 0; i--) {
           if (this.objPool.stuff[i].mouseOver(mx, my)) {
             this.selectedItem = this.cloneObj(this.objPool.stuff[i],0,0,this.color,true);
-            console.log("true");
             this.isSelected = true;
             return true;
           }
         }
-        console.log("false");
         return false;
 
 
@@ -334,40 +343,32 @@ class FotoPrint {
 // }
 
 
-    /* TO DO */
     /**
-     * Initializes the selection pool with various drawing objects.
+     * Inserts an image object into the drawing pool, keeping the proportions of the image.
+     * @param {string} imgpath - The path (or data URL) of the image file.
+     * @param {number} w - The original width of the image.
+     * @param {number} h - The original height of the image.
+     * @param {number} maxSize - The maximum width/height on the canvas.
      */
-    initObjects() {
-       
+    insertImage(imgpath, w, h, maxSize = 240) {
+        const scale = Math.min(1, maxSize / Math.max(w, h));
+
+        this.shpinDrawing.insert(new Picture(40, 40, w * scale, h * scale, imgpath));
     }
 
-    /* TO DO */
     /**
-     * Draws all objects in the selection pool on the canvas.
-     * @param {CanvasRenderingContext2D} cnv_sel - The canvas context to draw the selection pool on.
-     */
-    drawObjsel(cnv_sel) {
-
-    }
-
-    /* TO DO */
-    /**
-     * Inserts an image object into the drawing pool based on the provided image path.
-     * @param {string} imgpath - The path to the image file.
-     */
-    insertImage(imgpath) {
-
-    }
-
-    /* TO DO */
-    /**
-     * Inserts a text object into the drawing pool based on the provided text and canvas dimensions.
+     * Inserts a text object in the middle of the canvas.
      * @param {string} text - The text to be inserted.
      * @param {HTMLCanvasElement} cnv - The canvas element.
+     * @returns {boolean} - False when the text is empty.
      */
     insertText(text, cnv) {
+        if (!text || text.trim() === '') {
+            return false;
+        }
 
+        this.shpinDrawing.insert(new TextObject(cnv.width / 2 - 100, cnv.height / 2, text.trim(), 40, '#000000'));
+        return true;
     }
 
 
@@ -385,7 +386,6 @@ class FotoPrint {
             );
             hilight.draw(cnv);
         } else {
-            console.log("selectedItem errado");
             hilight = this.makeObj(this.selectedItem.posx + 2, this.selectedItem.posy + 2, this.selectedItem.r, this.selectedItem.hs, this.selectedItem.vs, "black"); 
             hilight.draw(cnv);
         }
@@ -414,84 +414,62 @@ class FotoPrint {
                 item = new Estrela(x, y, 50, 1, 1, color);
                 break;
             case "T":
-                item = new Text(x, y, this.selectedItem.text, color);
+                item = new TextObject(x, y, this.selectedItem.text, this.selectedItem.fontSize, color);
                 break;
             default:
                 throw new TypeError("Cannot clone this type of object");
         }
-        console.log(this.selectedItem.color + "asdsa");
         return item;
     }
 
 
 
 
-    changeColorLastObject(newColor) {
-        if (this.shpinDrawing.stuff.length !== 0) {
-            // Acessa o último objeto
-            const lastObject = this.shpinDrawing.stuff[this.shpinDrawing.stuff.length - 1];
-            
-            // Atualiza a cor do objeto
-            lastObject.color = newColor;
-    
-            // Confirma a mudança no console
-            console.log(`Changed color of the last object to ${newColor}`);
-        } else {
-            alert('No objects in the pool to change color');
-        }
-    }
-    
     changeLastObjectColor(newColor) {
-        console.log("entrou");
         if (this.shpinDrawing.stuff.length > 0) {
             const lastObject = this.shpinDrawing.stuff[this.shpinDrawing.stuff.length - 1];
             lastObject.color = newColor; // Atualiza a cor
-            console.log(`Cor do último objeto alterada para: ${newColor}`);
         } else {
-            console.log("Nenhum objeto disponível para alterar a cor.");
         }
     }
 
 
 
+    /**
+     * Changes the size of the last object. Each class keeps its size in different attributes,
+     * so the original values are saved once and always multiplied by the new scale.
+     * @param {number} newSize - The new scale (1 is the original size).
+     */
     changeLastObjectSize(newSize) {
-        console.log("Entrou no método de alteração de tamanho");
-        if (this.shpinDrawing.stuff.length > 0) {
-            const lastObject = this.shpinDrawing.stuff[this.shpinDrawing.stuff.length - 1];
-            lastObject.hs = newSize; 
-            lastObject.vs = newSize; 
-            console.log(`Tamanho do último objeto alterado para: ${newSize}`);
-        } else {
-            console.log("Nenhum objeto disponível para alterar o tamanho.");
+        if (this.shpinDrawing.stuff.length === 0) {
+            return;
+        }
+
+        const lastObject = this.shpinDrawing.stuff[this.shpinDrawing.stuff.length - 1];
+        const sizes = {
+            R: ['w', 'h'],
+            P: ['w', 'h'],
+            O: ['hor', 'ver'],
+            H: ['drx', 'h'],
+            T: ['fontSize'],
+            B: ['hs', 'vs'],
+            G: ['hs', 'vs'],
+            E: ['hs', 'vs']
+        }[lastObject.name];
+
+        if (!lastObject.originalSize) {
+            lastObject.originalSize = sizes.map((attribute) => lastObject[attribute]);
+        }
+
+        sizes.forEach((attribute, i) => {
+            lastObject[attribute] = lastObject.originalSize[i] * Number(newSize);
+        });
+
+        if (lastObject.name === 'H') {
+            lastObject.radsq = lastObject.drx * lastObject.drx;
         }
     }
-    
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 /**
@@ -548,4 +526,4 @@ class Pool {
  * FotoPrint module.
  * @module FotoPrint
  */
-export { FotoPrint };
+export { FotoPrint, Pool };

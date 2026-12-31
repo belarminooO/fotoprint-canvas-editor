@@ -217,7 +217,7 @@ class Picture extends DrawingObjects {
             const self = this;
             this.imgobj.addEventListener('load', function () {
                 // Draw the image on the canvas once it's loaded, using the specified position and dimensions.
-                ctx.drawImage(self.imgobj, self.posx, self.posy, this.w, this.h);
+                ctx.drawImage(self.imgobj, self.posx, self.posy, self.w, self.h);
             }, false);
         }
     }
@@ -732,21 +732,38 @@ class Estrela extends DrawingObjects {
 
 
 
-class TextObject extends DrawingObjects
-{
-    constructor () {
-        super(px, py, 'G');
-
+class TextObject extends DrawingObjects {
+    /**
+     * Creates a new TextObject object.
+     * @param {number} px - The x-coordinate of the text.
+     * @param {number} py - The y-coordinate of the text baseline.
+     * @param {string} text - The text to draw.
+     * @param {number} size - The font size in pixels.
+     * @param {string} c - The color of the text.
+     */
+    constructor(px, py, text, size, c) {
+        super(px, py, c, 'T');
+        this.text = text;
+        this.fontSize = size;
+        this.width = 0; // Largura medida quando o texto e desenhado
     }
 
-    mouseOver (mx, my) {
-
+    mouseOver(mx, my) {
+        return (
+            (mx >= this.posx) &&
+            (mx <= (this.posx + this.width)) &&
+            (my >= (this.posy - this.fontSize)) &&
+            (my <= (this.posy + this.fontSize * 0.3))
+        );
     }
 
-    draw (cnv) {
+    draw(cnv) {
         const ctx = cnv.getContext('2d');
 
-
+        ctx.font = `${this.fontSize}px "Protest Revolution", sans-serif`;
+        ctx.fillStyle = this.color;
+        ctx.fillText(this.text, this.posx, this.posy);
+        this.width = ctx.measureText(this.text).width;
     }
 }
 
@@ -771,7 +788,6 @@ export {
     Heart,
     Estrela,
     Bear,
-    Ghost
-
-    /* TODO: Export the classes for the remaining objects. */
+    Ghost,
+    TextObject
 };

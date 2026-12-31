@@ -12,11 +12,6 @@ let app = null;
  */
 
 
-
-
-
-
-
 function main() {
     // Obtenha o elemento canvas e inicialize a aplicação
     const cnv = document.getElementById('canvas');
@@ -29,10 +24,10 @@ function main() {
     cnv.addEventListener("mousedown", drag, false);
 
     // Conectar os eventos de botões e ações do mouse
-    //document.getElementById('save-as-image').addEventListener('click', saveasimage);
+    document.getElementById('save-as-image').addEventListener('click', saveasimage);
     document.getElementById('remove').addEventListener('click', remove);
-    //cnv.addEventListener('mousedown', drag);
-    //cnv.addEventListener('dblclick', makenewitem);
+    document.getElementById('insert-text').addEventListener('click', writeText);
+    document.getElementById('image-upload').addEventListener('change', uploadImage);
 
     // Listener para mudança de cor do background
     document.getElementById('bgcolor').addEventListener('change', changeBackgroundColor);
@@ -57,23 +52,6 @@ function main() {
     }
 
     
-// function main() {
-//     // Obtenha o elemento canvas e inicialize a aplicação
-//     const cnvS = document.getElementById('canvasObjects');
-//     drawCanvasRect(cnvS);
-//     app = new FotoPrint();
-//     app.init();
-//     app.drawObjCnvObj(cnvS);
-//     cnvS.addEventListener("click", selectitem, false);
-
-
-
-
-// }
-
-
-
-
 function selectitem(ev) {
     let mx = null;
     let my = null;
@@ -84,14 +62,12 @@ function selectitem(ev) {
     my = ev.y - yPos;
 
 
-
     // Redesenha o canvas
     app.selectObj(mx, my);
     drawCanvasRect(cnv);
     app.highlight(cnv); // Realça o objeto se houver um selecionado
     app.drawObjCnvObj(cnv);
 }
-
 
 
     function drawselected(ev) {
@@ -113,70 +89,6 @@ function selectitem(ev) {
       
 
 
-
-
-
-
-// function main() {
-//     // Obtenha o elemento canvas e inicialize a aplicação
-//     const cnv = document.getElementById('canvas');
-
-//     app = new FotoPrint();
-//     drawCanvasRect(cnv);
-
-//     app.init();
-//     app.drawObj(cnv);
-
-//     // Conectar os eventos de botões e ações do mouse
-//     document.getElementById('save-as-image').addEventListener('click', saveasimage);
-//     document.getElementById('remove').addEventListener('click', remove);
-//     cnv.addEventListener('mousedown', drag);
-//     cnv.addEventListener('dblclick', makenewitem);
-
-//     // Listener para mudança de cor do background
-//     document.getElementById('bgcolor').addEventListener('change', changeBackgroundColor);
-
-//     updateCanvasSize();
-//     window.addEventListener('resize', function () {
-//         updateCanvasSize();
-
-
-//     });
-// }
-
-
-
-
-
-// function main() {
-//     // Get the canvas element by its id
-//     const cnv = document.getElementById('canvas');
-
-//     // Create a new instance of the FotoPrint class and draw the initial canvas rectangle
-//     app = new FotoPrint();
-//     drawCanvasRect(cnv);  // Function to draw a canvas rectangle
-
-//     // Initialize the FotoPrint app and draw objects on the canvas
-//     app.init();           // Function to initialize the application with various drawing objects
-//     app.drawObj(cnv);     // Function to draw all objects in the pool on the canvas
-
-//     // Add event listeners for the save-as-image and remove buttons
-//     document.getElementById('save-as-image').addEventListener('click', saveasimage);
-//     document.getElementById('remove').addEventListener('click', remove);
-
-//     // Add event listeners for mouse actions: drag, double-click, and window resize
-//     cnv.addEventListener('mousedown', drag);
-//     cnv.addEventListener('dblclick', makenewitem);
-
-//     updateCanvasSize();
-//     window.addEventListener('resize', function () {
-//         updateCanvasSize();  // Function to update the canvas size on window resize
-//     });
-
-//     /*TO DO*/
-// }
-
-// Function to draw the canvas rectangle
 /**
  * Draws a black rectangle border on the canvas.
  * @param {HTMLCanvasElement} cnv - The canvas element to draw on.
@@ -186,9 +98,14 @@ function drawCanvasRect(cnv) {
 
     // Clear the canvas and draw a black rectangle border
     ctx.clearRect(0, 0, cnv.width, cnv.height);
-    ctx.strokeStyle = 'black';
 
-    /* TO DO */
+    // O fundo e pintado no canvas para tambem aparecer na imagem guardada
+    if (cnv.id === 'canvas') {
+        ctx.fillStyle = app.backgroundColor;
+        ctx.fillRect(0, 0, cnv.width, cnv.height);
+    }
+
+    ctx.strokeStyle = 'black';
 
     ctx.lineWidth = 2;
     ctx.strokeRect(0, 0, cnv.width, cnv.height);
@@ -248,29 +165,6 @@ function drop() {
  * Creates a new item on the canvas at the position of the mouse click event.
  * @param {MouseEvent} ev - The mouse click event.
  */
-// function makenewitem(ev) {
-//     let mx = null;
-//     let my = null;
-//     const cnv = document.getElementById('canvas');
-
-//     // Calculate mouse coordinates relative to the canvas
-//     let xPos = 0;
-//     let yPos = 0;
-//     [xPos, yPos] = getMouseCoord(cnv);
-//     mx = ev.x - xPos;
-//     my = ev.y - yPos;
-
-//     // If insertion is successful, redraw canvas rectangle and draw objects
-//     if (app.insertObj(mx, my)) {
-//         drawCanvasRect(cnv);
-//         app.drawObj(cnv);
-//       } else {
-//         if (app.isSelected) {
-//           drawselected(ev);
-//         }
-//       }
-// }
-
 function makenewitem(ev) {
     let mx = null;
     let my = null;
@@ -281,13 +175,11 @@ function makenewitem(ev) {
     [xPos, yPos] = getMouseCoord(cnv);
     mx = ev.x - xPos;
     my = ev.y - yPos;
-    console.log("makenewitem");
     if (app.insertObj(mx, my)) {
       drawCanvasRect(cnv);
       app.drawObj(cnv);
     } else {
       if (app.isSelected) {
-        console.log("seasdsadsadadsfvdcv");
         drawselected(ev);
       }
     }
@@ -344,27 +236,9 @@ function saveasimage() {
  * @returns {Array<number>} An array containing the x and y coordinates of the mouse.
  */
 function getMouseCoord(el) {
-    let xPos = 0;  // Initialize the x-coordinate
-    let yPos = 0;  // Initialize the y-coordinate
+    const rect = el.getBoundingClientRect();
 
-    // Traverse the DOM hierarchy to calculate the coordinates
-    while (el) {
-        if (el.tagName === 'BODY') {
-            // Deal with browser quirks with body/window/document and page scroll
-            let xScroll = el.scrollLeft || document.documentElement.scrollLeft;
-            let yScroll = el.scrollTop || document.documentElement.scrollTop;
-
-            xPos += (el.offsetLeft - xScroll + el.clientLeft);
-            yPos += (el.offsetTop - yScroll + el.clientTop);
-        } else {
-            // For all other non-BODY elements
-            xPos += (el.offsetLeft - el.scrollLeft + el.clientLeft);
-            yPos += (el.offsetTop - el.scrollTop + el.clientTop);
-        }
-
-        el = el.offsetParent;
-    }
-    return [xPos, yPos];
+    return [rect.left + el.clientLeft, rect.top + el.clientTop];
 }
 
 /**
@@ -373,39 +247,34 @@ function getMouseCoord(el) {
 function updateCanvasSize() {
     const cnv = document.getElementById('canvas');
     // Set the width of the canvas to match the body's width
-    cnv.width = document.body.clientWidth;
+    const style = getComputedStyle(cnv.parentElement);
+    const padding = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+    cnv.width = cnv.parentElement.clientWidth - padding - 8; // 8px da borda do canvas
 
     // Draw the canvas rectangle and objects
     drawCanvasRect(cnv);
     app.drawObj(cnv);
 
-	/* TO DO */
 }
 
-/* TO DO */
 /**
- * Handles the selection of an object on the canvas.
- * @param {MouseEvent} ev - The mouse event that triggered the selection.
- */
-function select(ev) {
-   
-}
-
-/* TO DO */
-/**
- * Prompts the user to insert a text message, inserts it into a canvas element, and draws the canvas object.
+ * Asks the user for a text message and inserts it into the canvas.
  */
 function writeText() {
-    
+    const cnv = document.getElementById('canvas');
+    const text = prompt('Text to insert:');
+
+    if (app.insertText(text, cnv)) {
+        drawCanvasRect(cnv);
+        app.drawObj(cnv);
+    }
 }
 
-/* TO DO */
 /**
  * Changes the color of the selected object and updates the canvas and object selectors.
  */
 function changeColor() {
     const newColor = document.getElementById('color').value;
-    console.log(newColor);
     app.changeLastObjectColor(newColor);
     const cnv = document.getElementById('canvas');
     drawCanvasRect(cnv); 
@@ -413,8 +282,6 @@ function changeColor() {
 }
 
 
-
-/* TO DO */
 /**
  * Changes the background color of the canvas and redraws the canvas and all objects.
  * @function
@@ -429,10 +296,9 @@ function changeBackgroundColor() {
 
     // Atualiza a cor de fundo do canvas
     const cnv = document.getElementById('canvas');
-    cnv.style.backgroundColor = bgColor;
 
     // Atualiza o estado da aplicação, se necessário
-    app.BackgroundColor = bgColor;
+    app.backgroundColor = bgColor;
 
     // Redesenha o conteúdo do canvas
     drawCanvasRect(cnv);
@@ -442,7 +308,6 @@ function changeBackgroundColor() {
 
 function changeobjSize(){
     const objSize = document.getElementById('objSize').value;
-    console.log(objSize);
     app.changeLastObjectSize(objSize);
     const cnv = document.getElementById('canvas');
     drawCanvasRect(cnv); 
@@ -450,15 +315,39 @@ function changeobjSize(){
 }   
 
 
-/* TO DO */
 /**
  * Uploads an image and inserts it into the canvas.
  * @function
  * @name uploadImage
  * @returns {void}
  */
-function uploadImage() {
-    
+function uploadImage(ev) {
+    const cnv = document.getElementById('canvas');
+    const file = ev.target.files[0];
+
+    if (!file || !file.type.startsWith('image/')) {
+        alert('Please choose an image file.');
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function () {
+        const img = new Image();
+
+        img.onload = function () {
+            app.insertImage(img.src, img.width, img.height);
+            // decode() garante que a copia da imagem ja pode ser desenhada
+            app.shpinDrawing.stuff.at(-1).imgobj.decode().then(function () {
+                drawCanvasRect(cnv);
+                app.drawObj(cnv);
+            });
+        };
+        img.src = reader.result;
+    };
+
+    reader.readAsDataURL(file);
+    ev.target.value = ''; // Permite escolher a mesma imagem outra vez
 }
 
 // Call the main function to initialize the application
